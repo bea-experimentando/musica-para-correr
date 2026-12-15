@@ -49,6 +49,7 @@ El formato está documentado en [`canciones-bpm.ejemplo.js`](canciones-bpm.ejemp
 | `canciones-bpm.ejemplo.js` | Base de ejemplo con canciones inventadas |
 | `api/ia-log.php` | Registro anónimo del «Atajo con IA» (sin IP ni cookies) |
 | `fuentes/` | Bodoni Moda, alojada en el propio servidor |
+| `cabecera.*`, `cabecera-movil.*` | Vídeo de la cabecera (WebM y MP4) y su fotograma fijo; en móvil se carga la versión recortada |
 
 ## Créditos y licencias
 
@@ -56,4 +57,5 @@ El formato está documentado en [`canciones-bpm.ejemplo.js`](canciones-bpm.ejemp
 - Tipografía Bodoni Moda: SIL Open Font License 1.1 ([`fuentes/OFL.txt`](fuentes/OFL.txt)).
 - Iconos de WhatsApp, Telegram, LinkedIn y X: [Simple Icons](https://simpleicons.org) (CC0). Las marcas pertenecen a sus dueños.
 - Foto de cabecera: [StockSnap](https://stocksnap.io/photo/people-running-2USDVKPSWS), CC0.
+- Vídeo de cabecera: collage propio sobre esa foto. La letra que se lee es original.
 - Cadencia e intensidad al caminar: estudio CADENCE-Adults (2020).

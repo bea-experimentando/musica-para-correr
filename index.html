@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Música para correr según tu cadencia (BPM) | Beatriz Lizana</title>
 <meta name="description" content="Crea una playlist para correr con canciones cuyo tempo (BPM) encaja con tu cadencia en pasos por minuto. Elige estilo, época y duración, y llévala a Spotify.">
+<link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="canonical" href="https://beatrizlizana.com/musica-para-correr-cadencia-bpm/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
@@ -13,7 +14,6 @@
 <meta property="og:description" content="Crea una playlist para correr con canciones cuyo tempo (BPM) encaja con tu cadencia en pasos por minuto. Elige estilo, época y duración, y llévala a Spotify.">
 <meta property="og:url" content="https://beatrizlizana.com/musica-para-correr-cadencia-bpm/">
 <meta name="twitter:card" content="summary">
-<link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="comun.css">
@@ -21,9 +21,11 @@
 /* OPCIÓN C · Editorial. Una portada que explica el porqué antes del cómo, la
    herramienta en el centro y debajo la ciencia y las preguntas frecuentes,
    que dan contexto y posicionan en buscadores. */
-.hero{position:relative;color:#fff;overflow:hidden;background:#0f1530 url(hero-correr.webp) 68% 60%/cover no-repeat;min-height:clamp(520px,78vh,760px);display:flex;align-items:center}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,10,.92) 0%,rgba(8,8,10,.72) 45%,rgba(8,8,10,.25) 100%),linear-gradient(0deg,rgba(8,8,10,.55),transparent 40%)}
+.hero{position:relative;isolation:isolate;color:#fff;overflow:hidden;background:#0f1530 url(hero-correr.webp) 68% 60%/cover no-repeat;min-height:clamp(520px,78vh,760px);display:flex;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,10,.92) 0%,rgba(8,8,10,.7) 38%,rgba(8,8,10,.12) 62%,rgba(8,8,10,0) 100%),linear-gradient(0deg,rgba(8,8,10,.55),transparent 40%)}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,transparent,rgba(8,8,10,.9))}
+.hero-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 60%;z-index:-1}
+.hero-m{display:none}
 .hero .wrap{position:relative;z-index:1;padding-block:clamp(48px,8vw,110px)}
 .eye{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7FE3DC;margin-bottom:16px}
 .hero h1{font-size:clamp(40px,7vw,92px);line-height:.98;letter-spacing:-.035em;font-weight:800;max-width:11ch}
@@ -34,7 +36,7 @@
 .cinta{position:absolute;z-index:1;right:-6%;top:-8%;width:min(620px,58vw);height:auto;overflow:visible;pointer-events:none}
 .cinta path.b{fill:none;stroke:var(--hot);stroke-width:64;stroke-linecap:round;opacity:.92}
 .cinta text{font-weight:700;font-size:22px;font-family:inherit;fill:#1C244B;letter-spacing:.06em}
-@media(max-width:860px){.hero{min-height:0;background-position:60% center}.hero::before{background:linear-gradient(0deg,rgba(8,8,10,.95) 10%,rgba(8,8,10,.6))}.cinta{width:70vw;right:-22%;top:-14%;opacity:.55}}
+@media(max-width:860px){.hero{min-height:0;background-position:60% center}.hero-v{display:none}.hero{flex-direction:column;align-items:stretch}.hero-m{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#222;position:relative;z-index:1}.hero .wrap{padding-top:28px}.hero::before{background:linear-gradient(0deg,rgba(8,8,10,.95) 10%,rgba(8,8,10,.6))}.cinta{width:60vw;right:-26%;top:calc(62.5vw - 8%);opacity:.55}}
 .aviso-ia{position:relative;isolation:isolate;overflow:hidden;margin:40px 0 0;padding:clamp(24px,4vw,40px);border-radius:4px;background:#0d1230;color:#e2e8f0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:center}
 .aviso-ia::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 140% at 100% 100%,rgba(255,107,74,.7),transparent 62%)}
 .aviso-ia::after{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");mix-blend-mode:overlay;opacity:.5}
@@ -201,11 +203,13 @@ section.b{padding-block:clamp(48px,7vw,96px)}
 </nav>
 </header>
 <header class="hero">
-<svg class="cinta" viewBox="0 0 600 700" aria-hidden="true" focusable="false"><path id="cp" class="b" d="M560 -40 C 300 80, 620 300, 360 420 S 100 700, 240 1000"/><text dy="9"><textPath href="#cp" startOffset="0">150 · 155 · 160 · 165 · 170 · 175 pasos por minuto · </textPath></text></svg>
+<video class="hero-v" muted loop playsinline preload="none" poster="cabecera.webp" aria-hidden="true"></video>
+<svg class="cinta" viewBox="0 0 600 700" aria-hidden="true" focusable="false"><path id="cp" class="b" d="M560 -40 C 300 80, 620 300, 360 420 S 100 700, 240 1000"/><text dy="9"><textPath href="#cp" startOffset="0">150 · 155 · 160 · 165 · 170 · 175 pasos por minuto. Si has ladeado la cabeza para leer esto es que estás en un ordenador, así que será más fácil configurarlo todo :) · </textPath></text></svg>
 <script>
 // La cinta: el texto recorre la curva en bucle. Se repite el segmento hasta cubrirla y se desplaza un segmento entero para que el salto no se note.
-(()=>{const p=document.getElementById('cp'),tp=document.querySelector('.cinta textPath');if(!p||!tp||!tp.getComputedTextLength)return;const seg=tp.textContent,L=p.getTotalLength(),w=tp.getComputedTextLength();if(!w)return;tp.textContent=seg.repeat(Math.ceil(L/w)+2);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let t0=null;const v=40;const f=t=>{if(t0===null)t0=t;tp.setAttribute('startOffset',-(((t-t0)/1000*v)%w));requestAnimationFrame(f)};requestAnimationFrame(f)})();
+(()=>{const p=document.getElementById('cp'),tp=document.querySelector('.cinta textPath');if(!p||!tp||!tp.getComputedTextLength)return;let seg=tp.textContent;if(matchMedia('(max-width:860px)').matches){seg=seg.replace(/\. Si has[\s\S]*$/,' · ');tp.textContent=seg}const L=p.getTotalLength(),w=tp.getComputedTextLength();if(!w)return;tp.textContent=seg.repeat(Math.ceil(L/w)+2);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let t0=null;const v=40;const f=t=>{if(t0===null)t0=t;tp.setAttribute('startOffset',-(((t-t0)/1000*v)%w));requestAnimationFrame(f)};requestAnimationFrame(f)})();
 </script>
+<video class="hero-m" muted loop playsinline preload="none" poster="cabecera-movil.webp" aria-label="Collage animado: Beatriz, en una butaca en mitad de la carretera, canta sin sonido mientras alguien corre hacia ella"></video>
 <div class="wrap">
 <div>
 <span class="eye">Herramienta gratuita · Experimentando</span>
@@ -215,6 +219,10 @@ section.b{padding-block:clamp(48px,7vw,96px)}
 </div>
 
 </div>
+<script>
+// Vídeo de cabecera: en móvil va debajo del texto y recortado; con movimiento reducido se queda en el fotograma fijo.
+(()=>{const m=matchMedia('(max-width:860px)').matches,v=document.querySelector(m?'.hero-m':'.hero-v');if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const b='cabecera'+(m?'-movil':'');v.innerHTML='<source src="'+b+'.webm" type="video/webm"><source src="'+b+'.mp4" type="video/mp4">';v.muted=true;v.preload='auto';v.load();v.play().catch(()=>{})})();
+</script>
 </header>
 
 <main>
@@ -231,7 +239,7 @@ section.b{padding-block:clamp(48px,7vw,96px)}
 <li>Abre <a href="https://www.tunemymusic.com/es/transfer/freetext-to-spotify" target="_blank" rel="noopener">Tune My Music</a>, pega la lista y conecta tu cuenta de Spotify.</li>
 </ol><a class="go" href="#crear">→ Crear mi playlist</a></li>
 </ol>
-<aside class="aviso-ia" aria-label="Atajo con IA"><span class="tagp">Atajo con IA</span><p>¿Te da pereza hasta hacerlo a mano? Pega la URL de esta web en tu IA de confianza, dale las llaves de tu ordenador y que ella haga las conexiones con Spotify.</p><button type="button" class="pill-o" id="ia-cp">→ Copiar la URL</button><p class="ok" id="ia-ok" role="status"></p></aside>
+<aside class="aviso-ia" aria-label="Atajo con IA"><span class="tagp">Atajo con IA</span><p>¿Te da pereza hacerlo a mano y prefieres salir ya a correr porque necesitas que te falte el aliento? Exacto, es que el ejercicio físico reduce la ansiedad. Pega entonces la URL de esta web en tu IA de confianza, dale las llaves de tu ordenador y dile que ella haga las conexiones con todas las herramientas.</p><button type="button" class="pill-o" id="ia-cp">→ Copiar la URL</button><p class="ok" id="ia-ok" role="status"></p></aside>
 </section>
 
 <section class="b tool" id="crear" aria-labelledby="crear-t">
@@ -341,7 +349,7 @@ const UI=U+'?via=ia',ping=e=>{try{navigator.sendBeacon('/api/ia-log.php',JSON.st
 let viaIA=false;try{if(new URLSearchParams(location.search).get('via')==='ia')sessionStorage.setItem('via-ia','1');viaIA=sessionStorage.getItem('via-ia')==='1';if(viaIA&&!sessionStorage.getItem('via-ia-v')){sessionStorage.setItem('via-ia-v','1');ping('visita')}}catch(x){}
 if(viaIA){const once=(id,ev)=>{const el=document.getElementById(id);el&&el.addEventListener(id==='mias-f'?'change':'click',()=>{try{if(!sessionStorage.getItem('via-ia-'+ev)){sessionStorage.setItem('via-ia-'+ev,'1');ping(ev)}}catch(x){}})};once('cpl','lista');once('mias-f','mias')}
 const ic=document.getElementById('ia-cp'),io=document.getElementById('ia-ok');ic&&ic.addEventListener('click',()=>{ping('copia');navigator.clipboard.writeText(UI).then(()=>io.textContent='URL copiada. Ahora pégala en tu IA y cruza los dedos.',()=>io.textContent=UI)});
-const tr=document.querySelector('.marq .track');if(tr){const sp=()=>tr.style.setProperty('--dur',(tr.scrollWidth/2/(innerWidth<600?70:95)).toFixed(1)+'s');sp();addEventListener('resize',sp)}
+const tr=document.querySelector('.marq .track');if(tr){const sp=()=>tr.style.setProperty('--dur',(tr.scrollWidth/2/(innerWidth<600?95:130)).toFixed(1)+'s');sp();addEventListener('resize',sp)}
 document.getElementById('sh-cp').addEventListener('click',()=>{navigator.clipboard.writeText(U).then(()=>ok.textContent='Enlace copiado.',()=>ok.textContent=U)});})();
 </script>
 
@@ -395,7 +403,7 @@ show()})();
 <div class="friki-in">
 <span class="friki-k">Aviso a navegantes (y a frikis)</span>
 <h2 id="friki-t">El código de esta herramienta es libre</h2>
-<p>Está en GitHub, con licencia GPL-3.0. Si te ha servido, si te has quedado mirando el algoritmo más de la cuenta o si sabes qué es un BPM sin buscarlo, regálale una estrella. No da de comer, pero anima a seguir experimentando.</p>
+<p>Está en GitHub, con licencia GPL-3.0. Si te ha servido, si te has quedado mirando al infinito acercándose, o si sabes qué es un BPM sin buscarlo, regálale una estrella. No da de comer, pero anima a seguir experimentando.</p>
 <a class="friki-btn" href="https://github.com/bea-experimentando/musica-para-correr" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>Dar una estrella en GitHub</a>
 </div>
 </aside>
