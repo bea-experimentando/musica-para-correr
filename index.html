@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Música para correr según tu cadencia (BPM) | Beatriz Lizana</title>
+<meta name="description" content="Crea una playlist para correr con canciones cuyo tempo (BPM) encaja con tu cadencia en pasos por minuto. Elige estilo, época y duración, y llévala a Spotify.">
+<link rel="canonical" href="https://beatrizlizana.com/musica-para-correr-cadencia-bpm/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Beatriz Lizana">
+<meta property="og:title" content="Música para correr según tu cadencia (BPM) | Beatriz Lizana">
+<meta property="og:description" content="Crea una playlist para correr con canciones cuyo tempo (BPM) encaja con tu cadencia en pasos por minuto. Elige estilo, época y duración, y llévala a Spotify.">
+<meta property="og:url" content="https://beatrizlizana.com/musica-para-correr-cadencia-bpm/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comun.css">
+<style>
+/* OPCIÓN C · Editorial. Una portada que explica el porqué antes del cómo, la
+   herramienta en el centro y debajo la ciencia y las preguntas frecuentes,
+   que dan contexto y posicionan en buscadores. */
+.hero{position:relative;color:#fff;overflow:hidden;background:#0f1530 url(hero-correr.webp) 68% 60%/cover no-repeat;min-height:clamp(520px,78vh,760px);display:flex;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,10,.92) 0%,rgba(8,8,10,.72) 45%,rgba(8,8,10,.25) 100%),linear-gradient(0deg,rgba(8,8,10,.55),transparent 40%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,transparent,rgba(8,8,10,.9))}
+.hero .wrap{position:relative;z-index:1;padding-block:clamp(48px,8vw,110px)}
+.eye{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7FE3DC;margin-bottom:16px}
+.hero h1{font-size:clamp(40px,7vw,92px);line-height:.98;letter-spacing:-.035em;font-weight:800;max-width:11ch}
+.hero h1 em{display:block;font-style:normal;color:var(--acc)}
+.hero p{color:#e2e8f0;font-size:clamp(17px,1.7vw,21px);margin:22px 0 30px;max-width:42ch}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.sec{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.55)}.hero .btn.sec:hover{border-color:#fff}
+.cinta{position:absolute;z-index:1;right:-6%;top:-8%;width:min(620px,58vw);height:auto;overflow:visible;pointer-events:none}
+.cinta path.b{fill:none;stroke:var(--hot);stroke-width:64;stroke-linecap:round;opacity:.92}
+.cinta text{font-weight:700;font-size:22px;font-family:inherit;fill:#1C244B;letter-spacing:.06em}
+@media(max-width:860px){.hero{min-height:0;background-position:60% center}.hero::before{background:linear-gradient(0deg,rgba(8,8,10,.95) 10%,rgba(8,8,10,.6))}.cinta{width:70vw;right:-22%;top:-14%;opacity:.55}}
+.aviso-ia{position:relative;isolation:isolate;overflow:hidden;margin:40px 0 0;padding:clamp(24px,4vw,40px);border-radius:4px;background:#0d1230;color:#e2e8f0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:center}
+.aviso-ia::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 140% at 100% 100%,rgba(255,107,74,.7),transparent 62%)}
+.aviso-ia::after{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");mix-blend-mode:overlay;opacity:.5}
+.aviso-ia .tagp{grid-column:1/-1;justify-self:start;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:6px 12px;border-radius:4px;background:rgba(255,255,255,.1)}
+.aviso-ia p{margin:0;font-size:clamp(17px,1.8vw,21px);line-height:1.5;max-width:60ch}
+.aviso-ia strong{color:#7FE3DC}
+.pill-o{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:4px;border:1.5px solid currentColor;background:transparent;color:inherit;font:600 15px/1 inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
+.pill-o:hover{background:rgba(255,255,255,.1)}
+.aviso-ia .pill-o{color:#fff}
+.aviso-ia .ok{grid-column:1/-1;margin:0;min-height:1.2em;font-size:14px;color:#7FE3DC}
+@media(max-width:760px){.aviso-ia{grid-template-columns:1fr}.aviso-ia .pill-o{justify-self:start}}
+.sep{height:1px;width:min(1240px,calc(100% - 2 * var(--gut)));margin:0 auto;background:var(--line)}
+.share{position:relative;isolation:isolate;overflow:hidden;background:#0d1230;color:#fff;padding-block:clamp(56px,8vw,96px)}
+.share::before{content:"";position:absolute;inset:0;z-index:-1;background:none}
+.share::after{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");mix-blend-mode:overlay;opacity:.5}
+.share .wrap{text-align:center}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.marq{overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq .track{display:inline-flex;will-change:transform}
+.marq .track>span{display:inline-flex;align-items:baseline;gap:.45em;padding-right:.45em;font-size:clamp(15px,2.2vw,28px);font-weight:700;letter-spacing:-.025em;line-height:1.15;color:#fff}
+.marq .hot{color:var(--hot)}
+.marq .sub{font-weight:500;color:#cbd5e1;font-size:.55em;letter-spacing:0}
+.marq .dot{color:var(--hot);font-size:.6em}
+@media(prefers-reduced-motion:no-preference){.marq .track{animation:marq var(--dur,60s) linear infinite}}
+@keyframes marq{to{transform:translateX(-50%)}}
+.share .redes{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:40px}
+.share .redes a,.share .redes button{display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:none;color:#cbd5e1;font:600 13px/1 inherit;text-decoration:none;cursor:pointer;padding:0}
+.share .redes i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;transition:background .2s,border-color .2s,transform .2s}
+.share .redes svg{width:24px;height:24px}
+.share .redes a:hover i,.share .redes button:hover i,.share .redes a:focus-visible i,.share .redes button:focus-visible i{background:#fff;color:#0d1230;border-color:#fff;transform:translateY(-2px)}
+.share .redes a:hover,.share .redes button:hover{color:#fff}
+.share .redes .nat i{background:var(--acc);border-color:var(--acc);color:#0c1126}
+.share .redes [hidden]{display:none}
+@media(max-width:560px){.share .redes{gap:6px;flex-wrap:nowrap}.share .redes i{width:44px;height:44px}.share .redes svg{width:20px;height:20px}}
+.share .ok{margin:18px 0 0;min-height:1.4em;color:#7FE3DC;font-size:14px}
+.share::before{transform-origin:50% 40%}
+@media(max-width:760px){.share .wrap{grid-template-columns:1fr}}
+section.b{padding-block:clamp(48px,7vw,96px)}
+.k{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acct)}
+.b h2{font-size:clamp(26px,3.4vw,40px);margin-top:10px}
+.b h2.big{font-size:clamp(40px,6.4vw,84px);line-height:1;letter-spacing:-.035em;font-weight:800;margin:0}
+ .how3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px;list-style:none;padding:0;counter-reset:n}
+.how3 li{background:var(--soft);border-radius:var(--r);padding:24px;counter-increment:n}
+.how3 li::before{content:counter(n);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--acc);font-weight:800;margin-bottom:14px}
+.how3 b{display:block;font-size:18px;margin-bottom:8px}.how3 p{margin:0;color:var(--mute);font-size:15px}
+.how3 p+p{margin-top:8px}
+.how3 .mini{margin:0;padding-left:18px;color:var(--mute);font-size:15px;display:grid;gap:6px}.how3 .mini li{background:none;padding:0;border-radius:0}.how3 .mini li::before{content:none}
+.how3 .go{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:44px;padding:0 18px;border-radius:4px;border:1.5px solid var(--ink);color:var(--ink);font-weight:700;text-decoration:none}.how3 .go:hover{background:var(--ink);color:#fff}.how3 a{color:var(--acct);font-weight:600}
+.how3 .two{display:grid;gap:8px;margin-top:10px}
+.how3 .two div{background:#fff;border-radius:4px;padding:12px 14px;font-size:14px;color:var(--mute)}
+.how3 .two strong{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.how3 .o{display:block;text-align:center;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.sub{color:var(--mute);font-size:17px;margin:12px 0 0}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.choice button{border:1.5px solid var(--line);background:#fff;border-radius:4px;padding:12px;text-align:left;cursor:pointer;display:grid;gap:2px}
+.choice button:hover{border-color:var(--acc)}
+.choice b{font-size:14px}.choice span{font-size:12px;color:var(--mute)}
+.choice button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc);background:var(--accs)}
+@media(max-width:1000px){.how3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.how3{grid-template-columns:1fr}}
+.tool{background:var(--soft)}
+.tool .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.app{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;align-items:start}
+.panel,.res{background:#fff;border-radius:4px;padding:clamp(20px,2.6vw,30px);}
+.panel .grp+.grp{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pre button{border:1.5px solid var(--line);background:#fff;border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:14px;display:flex;gap:6px;align-items:baseline}
+.pre button span{display:none}
+.pre button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.res #tit{font-size:clamp(22px,2.2vw,28px)}
+.fig{margin:22px 0 10px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.how{font-size:14px;color:var(--mute);margin:6px 0 0}.how a{color:var(--acct);font-weight:600}
+@media(max-width:900px){.app{grid-template-columns:1fr}}
+@font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:400 700;font-display:swap;src:url(fuentes/bodoni-moda-normal.woff2) format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:400 700;font-display:swap;src:url(fuentes/bodoni-moda-italic.woff2) format("woff2")}
+.mag-sec{background:var(--soft);padding-block:clamp(56px,8vw,104px)}
+.mag-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,40px)}
+.mag-head h2{font-size:clamp(26px,3.4vw,40px)}
+.mag-head p{margin:8px 0 0;color:var(--mute);max-width:52ch}
+.mag{--paper:#F3EDE3;--ink2:#2b335a;--rule:rgba(28,36,75,.25);position:relative;max-width:1000px;margin:0 auto;outline:none}
+.mag .sf{font-family:"Bodoni Moda",Didot,"Bodoni MT",Georgia,serif}
+.mag-book{position:relative;perspective:2200px;aspect-ratio:16/10;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.mag-book img{-webkit-user-drag:none;pointer-events:none}
+.mag-book::before,.mag-book::after{content:"";position:absolute;inset:6px -6px -6px 6px;background:#e9e1d4;border-radius:4px;}
+.mag-book::after{inset:3px -3px -3px 3px;background:#efe8dc;box-shadow:none}
+.pg{position:absolute;inset:0;z-index:1;background:var(--paper);color:#1C244B;border-radius:4px;padding:clamp(20px,3.6vw,44px);display:flex;flex-direction:column;overflow:hidden;transform-origin:left center;backface-visibility:hidden;transition:transform .9s cubic-bezier(.45,.05,.2,1),box-shadow .9s;box-shadow:inset 18px 0 24px -18px rgba(28,36,75,.25)}
+.pg.turned{transform:rotateY(-178deg);box-shadow:inset -40px 0 60px -20px rgba(28,36,75,.35)}
+.pg-top,.pg-foot{display:flex;justify-content:space-between;gap:12px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.pg-top{padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.pg-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--rule);color:var(--ink2)}
+.pg-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(12px,2vw,24px)}
+.pg p{font-size:clamp(15px,1.45vw,19px);line-height:1.6;color:var(--ink2);margin:0 0 12px;max-width:60ch}
+.pg h3{font-weight:600;font-style:italic;font-size:clamp(26px,3.4vw,46px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.pg-body.full{justify-content:stretch}
+.cover{display:grid;grid-template-columns:minmax(0,1fr) 32%;grid-template-rows:auto minmax(0,1fr);column-gap:clamp(16px,3vw,36px);height:100%;min-height:0}
+.cover .big{grid-column:1/-1;grid-row:1;align-self:start;position:relative;z-index:2;margin:0;font-weight:500;font-size:clamp(60px,13.5vw,190px);line-height:.8;letter-spacing:-.045em;text-transform:uppercase;color:#1C244B;mix-blend-mode:multiply;max-width:none}
+.cover img{grid-column:2;grid-row:1/3;width:100%;height:calc(100% - clamp(36px,6vw,80px));min-height:0;object-fit:cover;align-self:end}
+.cover .lede{grid-column:1;grid-row:2;align-self:end;font-style:italic;font-weight:600;font-size:clamp(20px,2.4vw,32px);line-height:1.15;margin:0;color:#1C244B;max-width:16ch}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule)}
+.nums>div{padding:16px clamp(12px,2vw,24px) 0;border-left:1px solid var(--rule)}.nums>div:first-child{border-left:0;padding-left:0}
+.nums dt{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}
+.nums dd{margin:0}.nums .n{font-weight:500;font-size:clamp(44px,6vw,92px);line-height:.95;letter-spacing:-.03em;margin-bottom:10px}
+.nums .n small{display:block;font-size:.3em;font-style:italic;letter-spacing:0;margin-top:4px}
+.nums dd:last-child{font-size:14px;line-height:1.5;color:var(--ink2)}
+.pg h3.zona2{font-weight:500;font-style:normal;font-size:clamp(56px,10vw,150px);line-height:.88;letter-spacing:-.04em;margin:0;color:#1C244B}
+.pg h3.zona2 em{display:block;font-style:italic}
+.ed-btn{display:inline-flex;align-items:center;gap:22px;align-self:flex-start;margin-top:10px;padding:13px 22px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;transition:background .2s,color .2s}
+.ed-btn:hover{background:#1C244B;color:var(--paper)}
+.mag-ctrl{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:28px}
+.mag-ctrl button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font-size:20px;cursor:pointer}
+.mag-ctrl button:disabled{opacity:.3;cursor:default}
+.mag-ctrl button:not(:disabled):hover{background:var(--ink);color:#fff}
+.mag-ctrl span{font-size:13px;font-weight:700;letter-spacing:.14em;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.mag-hint{text-align:center;color:var(--mute);font-size:13px;margin:10px 0 0}
+@media(prefers-reduced-motion:reduce){.pg{transition:opacity .3s}.pg.turned{transform:none;opacity:0;visibility:hidden}}
+@media(max-width:760px){.pg-foot .fx{display:none}.mag-book{aspect-ratio:auto;height:min(620px,150vw)}.cover{grid-template-columns:1fr}.cover{grid-template-rows:auto minmax(0,1fr) auto}.cover img{grid-column:1;grid-row:2;height:100%;margin-top:10px}.cover .lede{grid-row:3;margin-top:12px;max-width:none}.nums{grid-template-columns:1fr}.nums>div{border-left:0;padding:10px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}.nums dt{grid-column:1/-1}.nums .n{font-size:44px;margin:0}.nums dd:last-child{font-size:13px}}
+.sci{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.sci p{color:var(--mute);font-size:17px}
+.facts{display:grid;gap:12px}
+.fact{border-left:4px solid var(--acc);background:var(--soft);border-radius:0;padding:16px 18px}
+.fact b{display:block;font-size:24px;letter-spacing:-.02em}.fact span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.sci{grid-template-columns:1fr}}
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:600;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--acct)}
+.faq details[open] summary::after{content:"−"}
+.faq details p,.faq .fa{margin:0 0 20px;color:var(--mute)}.faq .fa ol{margin:10px 0;padding-left:22px;display:grid;gap:6px}.faq .fa a{color:var(--acct);font-weight:600}
+.friki{margin-block:clamp(40px,6vw,72px)}
+.friki-in{border:1.5px dashed var(--ink);border-radius:4px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 40px;align-items:center;font-family:ui-monospace,"Cascadia Code",Consolas,monospace}
+.friki-k{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--hott)}
+.friki h2{grid-column:1;font-family:inherit;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.01em;margin:0}
+.friki p{grid-column:1;margin:4px 0 0;color:var(--mute);font-size:15px;line-height:1.6;max-width:70ch}
+.friki-btn{grid-column:2;grid-row:2/4;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:4px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.friki-btn:hover{background:var(--hott)}
+@media(max-width:760px){.friki-in{grid-template-columns:1fr}.friki-btn{grid-column:1;grid-row:auto;justify-self:start;margin-top:12px}}
+.newsband{background:var(--soft);padding-block:clamp(40px,6vw,72px)}
+.newsband .news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;align-items:center;padding:clamp(24px,4vw,44px)}
+.newsband .news h2{font-size:clamp(24px,3vw,32px)}
+.newsband .news>h2{grid-column:1;grid-row:1}.newsband .news>p:not(.leg2){grid-column:1;grid-row:2;margin:0}.newsband .news form{grid-column:2;grid-row:1/3}.newsband .news .leg2{grid-column:2;grid-row:3;margin:0}
+@media(max-width:760px){.newsband .news{display:block}.newsband .news>p:not(.leg2){margin:0 0 14px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿Qué es la cadencia al correr?","acceptedAnswer":{"@type":"Answer","text":"Es el número de pasos que das por minuto. Para medirla, cuenta tus pasos durante 30 segundos corriendo a ritmo cómodo y multiplica por dos."}},
+{"@type":"Question","name":"¿Qué relación hay entre los BPM de una canción y la cadencia?","acceptedAnswer":{"@type":"Answer","text":"Los BPM son los golpes por minuto de la música. Si coinciden con tus pasos por minuto, cada paso cae en un golpe. Una canción lenta también sirve si tiene la mitad de BPM: das dos pasos por golpe."}},
+{"@type":"Question","name":"¿A cuántos pasos por minuto se camina?","acceptedAnswer":{"@type":"Answer","text":"A paso normal, un adulto da unos 100-120 pasos por minuto. En torno a 100 empieza la intensidad moderada y en torno a 130, la vigorosa."}},
+{"@type":"Question","name":"¿Qué es la zona 2 y cómo se relaciona con los pasos?","acceptedAnswer":{"@type":"Answer","text":"Es un esfuerzo suave, entre el 60 y el 70 % de la frecuencia cardiaca máxima, en el que puedes hablar con frases completas. Se mide por pulso, no por pasos: según tu forma física, la alcanzarás caminando rápido o trotando suave."}},
+{"@type": "Question", "name": "¿Puedo usar mis propias canciones de Spotify?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Spotify no deja copiar una lista entera, pero sí exportarla a un archivo con Exportify, una web gratuita: entra en exportify.net, inicia sesión con tu cuenta de Spotify y pulsa «Export» en «Liked Songs» o en la playlist que quieras. Se descarga un archivo CSV. Después, en el generador, elige «Mis canciones» y pulsa «Subir archivo»."}},
+{"@type": "Question", "name": "¿Es seguro usar Exportify, Tune My Music y este generador?", "acceptedAnswer": {"@type": "Answer", "text": "Ninguna de las tres herramientas ve tu contraseña de Spotify: Exportify y Tune My Music usan el inicio de sesión oficial de Spotify, que solo les da los permisos que tú aceptas. Exportify es una herramienta independiente y de código abierto. Solo pide leer tus playlists y tus me gusta, y el archivo se descarga en tu ordenador. Tune My Music es un servicio independiente para pasar listas entre plataformas. Pide permiso para crear la playlist en tu cuenta. Este generador no pide cuenta ni contraseña. El archivo que subes se lee en tu navegador y no se envía a ningún servidor. Tus ajustes y tu lista se guardan solo en tu navegador. Si quieres retirar el acceso a Exportify o a Tune My Music, ve a la sección de apps de tu cuenta de Spotify (spotify.com/account/apps) y pulsa «Eliminar acceso»."}},
+{"@type": "Question", "name": "¿Por qué no reconoce todas mis canciones?", "acceptedAnswer": {"@type": "Answer", "text": "Para ordenar una canción por tempo hace falta saber sus BPM, y Spotify ya no los ofrece a herramientas nuevas. Por eso solo se reconocen las canciones de la base de tempos de esta web, unas 4.000 que entraron en el Billboard Hot 100 entre 1965 y 2021, y las de un archivo que ya traiga la columna de tempo."}},
+
+{"@type": "Question", "name": "¿Qué es el test de Cooper?", "acceptedAnswer": {"@type": "Answer", "text": "Es una prueba de forma física que diseñó el médico Kenneth Cooper en 1968: consiste en correr la mayor distancia posible en 12 minutos, mejor en una pista de atletismo o un circuito llano. Con la distancia se estima tu consumo máximo de oxígeno (VO2 máx.) con la fórmula (metros − 504,9) / 44,73. Por ejemplo, 2.400 metros equivalen a unos 42 ml/kg/min. Repetirlo cada pocas semanas sirve para ver si mejoras. Es un esfuerzo máximo: calienta antes y, si no estás acostumbrada o acostumbrado a correr, consulta antes con un profesional de la salud. En el generador, el plan «Test de Cooper» marca el minuto exacto en que terminan los 12 minutos."}},
+{"@type":"Question","name":"¿Cómo paso la lista a Spotify?","acceptedAnswer":{"@type":"Answer","text":"Pulsa «Copiar lista para Spotify», pégala en Tune My Music desde el navegador y conecta tu cuenta. Se crea la playlist con todas las canciones."}}]}
+</script>
+</head>
+<body>
+<header class="site">
+<nav class="wrap" aria-label="Principal">
+<a href="/" aria-label="Experimentando, por Beatriz Lizana. Ir al inicio"><img src="/images/logo-experimentando-menu.webp" alt="Experimentando, por Beatriz Lizana" width="900" height="154"></a>
+<div class="ln"><a href="/">Inicio</a><a href="https://beatrizlizana.substack.com" target="_blank" rel="noopener">Newsletter</a><a class="ct" href="/contacto">Contacto</a></div>
+<details><summary aria-label="Menú"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg></summary><div class="drop"><a href="/">Inicio</a><a href="https://beatrizlizana.substack.com" target="_blank" rel="noopener">Newsletter</a><a href="/contacto">Contacto</a></div></details>
+</nav>
+</header>
+<header class="hero">
+<svg class="cinta" viewBox="0 0 600 700" aria-hidden="true" focusable="false"><path id="cp" class="b" d="M560 -40 C 300 80, 620 300, 360 420 S 100 700, 240 1000"/><text dy="9"><textPath href="#cp" startOffset="0">150 · 155 · 160 · 165 · 170 · 175 pasos por minuto · </textPath></text></svg>
+<script>
+// La cinta: el texto recorre la curva en bucle. Se repite el segmento hasta cubrirla y se desplaza un segmento entero para que el salto no se note.
+(()=>{const p=document.getElementById('cp'),tp=document.querySelector('.cinta textPath');if(!p||!tp||!tp.getComputedTextLength)return;const seg=tp.textContent,L=p.getTotalLength(),w=tp.getComputedTextLength();if(!w)return;tp.textContent=seg.repeat(Math.ceil(L/w)+2);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let t0=null;const v=40;const f=t=>{if(t0===null)t0=t;tp.setAttribute('startOffset',-(((t-t0)/1000*v)%w));requestAnimationFrame(f)};requestAnimationFrame(f)})();
+</script>
+<div class="wrap">
+<div>
+<span class="eye">Herramienta gratuita · Experimentando</span>
+<h1>Música para correr <em>al ritmo de tus pasos</em></h1>
+<p>Una playlist donde el tempo de cada canción encaja con tu cadencia, tanto si corres como si caminas. Calentamiento, bloque principal y vuelta a la calma, cuadrados al minuto.</p>
+<div class="ctas"><a class="btn" href="#crear">Crear mi playlist</a><a class="btn sec" href="#ciencia">Por qué funciona</a></div>
+</div>
+
+</div>
+</header>
+
+<main>
+<section class="b wrap" aria-labelledby="como-t">
+<h2 id="como-t">Cómo funciona</h2>
+<p class="sub">Gratis y sin instalar nada. La lista se recalcula al momento con cada cambio.</p>
+<ol class="how3">
+<li><b>Elige tu sesión</b><p>Pulsa un plan (caminata, Test de Cooper, rodaje o tirada larga) o ajusta a mano los minutos de calentamiento, carrera y vuelta a la calma.</p></li>
+<li><b>Indica tu cadencia</b><p>Mueve el control hasta tus pasos por minuto.</p><p>¿No la sabes? Camina o corre a tu ritmo, cuenta tus pasos durante 30 segundos y multiplica por dos. Desde 95 pasos, para caminar, hasta 185, para correr rápido.</p></li>
+<li><b>Elige la música</b><p>Hay dos formas de hacerlo:</p>
+<div class="two"><div><strong>Por estilos y época</strong>Marca lo que te gusta y la lista sale de más de 4.000 éxitos.</div><span class="o">o</span><div><strong>Con tus canciones</strong>Descarga tu playlist de Spotify con <a href="https://exportify.net" target="_blank" rel="noopener">Exportify</a> y sube el archivo aquí. La herramienta mira el ritmo de cada canción y elige las que van con tus pasos. El archivo no sale de tu navegador.</div></div></li>
+<li><b>Pásala a Spotify</b><ol class="mini">
+<li>Pulsa «Copiar lista para Spotify».</li>
+<li>Abre <a href="https://www.tunemymusic.com/es/transfer/freetext-to-spotify" target="_blank" rel="noopener">Tune My Music</a>, pega la lista y conecta tu cuenta de Spotify.</li>
+</ol><a class="go" href="#crear">→ Crear mi playlist</a></li>
+</ol>
+<aside class="aviso-ia" aria-label="Atajo con IA"><span class="tagp">Atajo con IA</span><p>¿Te da pereza hasta hacerlo a mano? Pega la URL de esta web en tu IA de confianza, dale las llaves de tu ordenador y que ella haga las conexiones con Spotify.</p><button type="button" class="pill-o" id="ia-cp">→ Copiar la URL</button><p class="ok" id="ia-ok" role="status"></p></aside>
+</section>
+
+<section class="b tool" id="crear" aria-labelledby="crear-t">
+<div class="wrap">
+<div class="head"><div><span class="k">Generador</span><h2 id="crear-t">Crea tu playlist</h2></div><p class="hint" style="margin:0">La lista se recalcula al momento con cada cambio.</p></div>
+<div class="app">
+<form id="f" class="panel" autocomplete="off" aria-label="Ajustes de la sesión">
+<div class="grp"><span class="lbl">Sesión</span>
+<div class="pre">
+<button type="button" data-p="caminata"><b>Caminata</b><span>5 + 40 + 5 min</span></button>
+<button type="button" data-p="cooper"><b>Test de Cooper</b><span>5 + 12 + 5 min</span></button>
+<button type="button" data-p="rodaje"><b>Rodaje</b><span>5 + 30 + 5 min</span></button>
+<button type="button" data-p="largo"><b>Tirada larga</b><span>6 + 50 + 6 min</span></button>
+</div>
+<div class="mins">
+<div class="min"><label for="w">Calentamiento</label><input id="w" type="number" min="0" max="20" inputmode="numeric"><div class="st"><button type="button" data-k="w" data-d="-1" aria-label="Menos calentamiento">−</button><button type="button" data-k="w" data-d="1" aria-label="Más calentamiento">+</button></div></div>
+<div class="min"><label for="r">Carrera</label><input id="r" type="number" min="3" max="120" inputmode="numeric"><div class="st"><button type="button" data-k="r" data-d="-1" aria-label="Menos carrera">−</button><button type="button" data-k="r" data-d="1" aria-label="Más carrera">+</button></div></div>
+<div class="min"><label for="c">Vuelta a la calma</label><input id="c" type="number" min="0" max="20" inputmode="numeric"><div class="st"><button type="button" data-k="c" data-d="-1" aria-label="Menos vuelta a la calma">−</button><button type="button" data-k="c" data-d="1" aria-label="Más vuelta a la calma">+</button></div></div>
+</div>
+</div>
+<div class="grp"><label class="lbl" for="cad">Tu cadencia</label>
+<div class="cad"><b id="cadv">165</b><span>pasos por minuto</span></div>
+<p class="zona" id="cadz" aria-live="polite"></p>
+<input id="cad" type="range" min="95" max="185" step="1" aria-describedby="cad-h">
+<p class="hint" id="cad-h">¿No la sabes? Cuenta tus pasos durante 30 segundos y multiplica por dos. Caminando a buen paso suelen salir entre 100 y 120; corriendo, entre 150 y 170.</p>
+<label class="tog"><input type="checkbox" id="prog"> Subir el ritmo poco a poco</label>
+</div>
+<div class="grp"><span class="lbl">Música: elige una opción</span>
+<div class="choice">
+<button type="button" id="ch-base"><b>Estilos y época</b><span>De más de 4.000 éxitos</span></button>
+<button type="button" id="ch-mias"><b>Mis canciones</b><span>Tu lista de Spotify</span></button>
+</div>
+<div id="z-base"><div id="filt">
+<span class="lbl">Estilos</span>
+<div class="chips" id="sty"></div>
+<span class="lbl" style="margin-top:18px">Época</span>
+<div class="chips" id="era"></div>
+<p class="hint">Sin ninguna época marcada, entran todas.</p>
+</div></div>
+<div id="z-mias" hidden><details class="mias" id="mias-d"><summary>Usar mis canciones de Spotify</summary>
+<ol class="pasos-mias">
+<li>Entra en <a href="https://exportify.net" target="_blank" rel="noopener">Exportify</a> e inicia sesión con tu cuenta de Spotify.</li>
+<li>Pulsa «Export» en «Liked Songs» (tus me gusta) o en la playlist que quieras. Se descarga un archivo CSV.</li>
+<li>Súbelo aquí.</li>
+</ol>
+<label class="btn file-btn">Subir archivo<input type="file" id="mias-f" accept=".csv,.json,.txt,text/csv,application/json,text/plain" hidden></label>
+<p class="hint">También vale el archivo YourLibrary.json de la descarga de datos de tu cuenta de Spotify.</p>
+<details class="pegar"><summary>O pega una lista «Artista - Título»</summary>
+<label class="hint" for="mias-t" style="display:block;margin:0 0 4px">Una canción por línea</label>
+<textarea id="mias-t" spellcheck="false" placeholder="Queen - Don't Stop Me Now"></textarea>
+<div class="row"><button class="btn sec" type="button" id="mias-ok">Ordenar por tempo</button></div>
+</details>
+
+<p class="msg" id="mias-msg" role="status"></p>
+</details>
+<div class="mias-on" id="mias-on" hidden>
+<p id="mias-st"></p>
+<label class="tog"><input type="checkbox" id="solo"> Solo mis canciones, aunque la sesión salga más corta</label>
+<button type="button" id="mias-x">Volver a la base de canciones</button>
+</div></div>
+</div>
+</form>
+<div class="res out" aria-live="polite">
+<h3 id="tit">Preparando tu sesión…</h3>
+<p class="sum" id="sum"></p>
+<div class="fig"><svg id="chart" role="img" aria-label="Cadencia de cada canción a lo largo de la sesión"></svg></div>
+<div class="leg"><span><i style="background:var(--warm)"></i>Calentamiento</span><span><i style="background:var(--acc)"></i><span id="leg-run">Carrera</span></span><span id="leg-hot" hidden><i style="background:var(--hot)"></i>Máxima intensidad</span><span><i style="background:var(--calm)"></i><span id="leg-calm">Vuelta a la calma, caminando</span></span><span><i style="border-top:2px dashed var(--mute);height:0;border-radius:0"></i>Cadencia objetivo</span></div>
+<div class="acts"><button class="btn" type="button" id="cpl">Copiar lista para Spotify</button>
+<button class="btn sec" type="button" id="mix"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Otra mezcla</button></div>
+<p class="how">Pulsa «Copiar lista para Spotify», pégala en <a href="https://www.tunemymusic.com/es/transfer/freetext-to-spotify" target="_blank" rel="noopener">Tune My Music</a> y conecta tu cuenta: se crea la playlist con todas las canciones.</p>
+<p class="msg" id="msg" role="status"></p>
+<div id="list"></div>
+<div class="busca" role="search">
+<label for="bq">¿Echas de menos una canción? Búscala y añádela</label>
+<input type="search" id="bq" autocomplete="off" placeholder="Título o artista" aria-describedby="bqh">
+<p class="leg2" id="bqh">Ocupa el lugar de la canción con el ritmo más parecido y la sesión se vuelve a cuadrar.</p>
+<ul id="bqr" aria-live="polite"></ul>
+</div><p class="note">Tempos y duraciones del análisis de audio de Spotify para canciones que entraron en el Billboard Hot 100 entre 1965 y 2021. Algunos tempos salen al doble o a la mitad del pulso que se siente; las canciones lentas marcadas «×2» se corren dando dos pasos por golpe. Las canciones suenan enteras, sin cortes, y su duración se cuadra con los minutos que eliges; si al importar se cuela otra versión, puede variar unos segundos.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="share" aria-labelledby="share-t">
+<div class="wrap">
+<h2 id="share-t" class="vh">Comparte esta herramienta antes de que pasen 10 segundos si no quieres escuchar una cumbia psicodélica interpretada por delfines con autotune.</h2>
+</div>
+<div class="marq" aria-hidden="true"><div class="track"><span><span class="hot">Comparte esta herramienta antes de que pasen 10 segundos</span> si no quieres escuchar una cumbia psicodélica interpretada por delfines con autotune <span class="dot">●</span></span><span><span class="hot">Comparte esta herramienta antes de que pasen 10 segundos</span> si no quieres escuchar una cumbia psicodélica interpretada por delfines con autotune <span class="dot">●</span></span></div></div>
+<div class="wrap">
+<div class="redes" id="redes">
+<button type="button" class="nat" id="sh-nat" aria-label="Compartir" hidden><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></i></button>
+<a href="https://wa.me/?text=Crea%20una%20playlist%20para%20correr%20o%20caminar%20al%20ritmo%20de%20tus%20pasos%3A%20https%3A%2F%2Fbeatrizlizana.com%2Fmusica-para-correr-cadencia-bpm%2F" target="_blank" rel="noopener" aria-label="Compartir en WhatsApp"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></i></a>
+<a href="https://t.me/share/url?url=https%3A%2F%2Fbeatrizlizana.com%2Fmusica-para-correr-cadencia-bpm%2F&amp;text=Crea%20una%20playlist%20para%20correr%20o%20caminar%20al%20ritmo%20de%20tus%20pasos" target="_blank" rel="noopener" aria-label="Compartir en Telegram"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></i></a>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbeatrizlizana.com%2Fmusica-para-correr-cadencia-bpm%2F" target="_blank" rel="noopener" aria-label="Compartir en LinkedIn"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></i></a>
+<a href="https://x.com/intent/post?url=https%3A%2F%2Fbeatrizlizana.com%2Fmusica-para-correr-cadencia-bpm%2F&amp;text=Crea%20una%20playlist%20para%20correr%20o%20caminar%20al%20ritmo%20de%20tus%20pasos" target="_blank" rel="noopener" aria-label="Compartir en X"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></i></a>
+<a href="mailto:?subject=M%C3%BAsica%20para%20correr%20al%20ritmo%20de%20tus%20pasos&amp;body=Crea%20una%20playlist%20para%20correr%20o%20caminar%20al%20ritmo%20de%20tus%20pasos%3A%20https%3A%2F%2Fbeatrizlizana.com%2Fmusica-para-correr-cadencia-bpm%2F" aria-label="Compartir por email"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i></a>
+<button type="button" id="sh-cp" aria-label="Copiar enlace"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></i></button>
+</div>
+<p class="ok" id="sh-ok" role="status"></p>
+</div>
+</section>
+<script>
+(()=>{const U="https://beatrizlizana.com/musica-para-correr-cadencia-bpm/",T="Música para correr al ritmo de tus pasos",n=document.getElementById('sh-nat'),ok=document.getElementById('sh-ok');
+if(navigator.share){n.hidden=false;n.addEventListener('click',()=>navigator.share({title:T,text:"Crea una playlist para correr o caminar al ritmo de tus pasos.",url:U}).catch(()=>{}))}
+// Atajo con IA: la URL copiada lleva ?via=ia para saber si una IA la abre y llega a usarla.
+const UI=U+'?via=ia',ping=e=>{try{navigator.sendBeacon('/api/ia-log.php',JSON.stringify({e,wd:!!navigator.webdriver}))}catch(x){}};
+let viaIA=false;try{if(new URLSearchParams(location.search).get('via')==='ia')sessionStorage.setItem('via-ia','1');viaIA=sessionStorage.getItem('via-ia')==='1';if(viaIA&&!sessionStorage.getItem('via-ia-v')){sessionStorage.setItem('via-ia-v','1');ping('visita')}}catch(x){}
+if(viaIA){const once=(id,ev)=>{const el=document.getElementById(id);el&&el.addEventListener(id==='mias-f'?'change':'click',()=>{try{if(!sessionStorage.getItem('via-ia-'+ev)){sessionStorage.setItem('via-ia-'+ev,'1');ping(ev)}}catch(x){}})};once('cpl','lista');once('mias-f','mias')}
+const ic=document.getElementById('ia-cp'),io=document.getElementById('ia-ok');ic&&ic.addEventListener('click',()=>{ping('copia');navigator.clipboard.writeText(UI).then(()=>io.textContent='URL copiada. Ahora pégala en tu IA y cruza los dedos.',()=>io.textContent=UI)});
+const tr=document.querySelector('.marq .track');if(tr){const sp=()=>tr.style.setProperty('--dur',(tr.scrollWidth/2/(innerWidth<600?70:95)).toFixed(1)+'s');sp();addEventListener('resize',sp)}
+document.getElementById('sh-cp').addEventListener('click',()=>{navigator.clipboard.writeText(U).then(()=>ok.textContent='Enlace copiado.',()=>ok.textContent=U)});})();
+</script>
+
+<section class="mag-sec" id="ciencia" aria-labelledby="ciencia-t">
+<div class="wrap">
+<div class="mag-head"><div><h2 id="ciencia-t" style="margin:0">La ciencia detrás</h2><p>Un cuaderno sobre cadencia, tempo y zona 2. Pasa las páginas para leerlo.</p></div></div>
+<div class="mag" id="mag" tabindex="0" role="region" aria-roledescription="cuaderno" aria-label="Cuaderno: la ciencia detrás">
+<div class="mag-book">
+<article class="pg" data-n="1"><div class="pg-top"><span>La ciencia detrás</span><span>Nº 01</span></div><div class="pg-body full"><div class="cover"><p class="big sf" aria-hidden="true">Compás</p><img draggable="false" src="ciencia-correr.webp" alt="Piernas de una persona corriendo por una carretera" width="440" height="640" loading="lazy" decoding="async"><p class="lede sf">Por qué correr al compás de la música</p></div></div><div class="pg-foot"><span>Experimentando<span class="fx"> · Música para correr</span></span><span>01</span></div></article>
+<article class="pg" data-n="2"><div class="pg-top"><span>Cadencia y tempo</span><span>Nº 01</span></div><div class="pg-body"><h3 class="sf">Tus pies siguen al ritmo</h3><p>Tendemos a sincronizar el movimiento con el ritmo que oímos: es lo que pasa cuando, sin darte cuenta, caminas al paso de una canción. Si los golpes de la música coinciden con tus pasos, mantener un ritmo constante cuesta menos atención.</p><p>Por eso esta herramienta no mira el género, sino el tempo: busca canciones cuyos BPM coinciden con tus pasos por minuto, o con la mitad, para dar dos pasos por golpe.</p></div><div class="pg-foot"><span>Experimentando<span class="fx"> · Música para correr</span></span><span>02</span></div></article>
+<article class="pg" data-n="3"><div class="pg-top"><span>Cadencia y tempo</span><span>Las cifras</span></div><div class="pg-body"><dl class="nums"><div><dt>Cadencia</dt><dd class="n sf">165<small>pasos/min</small></dd><dd>Tus pasos por minuto. Cuéntalos 30 segundos y multiplica por dos.</dd></div><div><dt>Tempo</dt><dd class="n sf">165<small>BPM</small></dd><dd>Golpes por minuto de la canción. Si coinciden con tu cadencia, cada paso cae en un golpe.</dd></div><div><dt>A medio tempo</dt><dd class="n sf">78<small>→ 156 pasos</small></dd><dd>En las canciones lentas das dos pasos por cada golpe.</dd></div></dl></div><div class="pg-foot"><span>Experimentando<span class="fx"> · Música para correr</span></span><span>03</span></div></article>
+<article class="pg" data-n="4"><div class="pg-top"><span>Caminar y correr</span><span>Nº 02</span></div><div class="pg-body"><h3 class="zona2 sf">Zona 2 <em>a tu paso</em></h3></div><div class="pg-foot"><span>Experimentando<span class="fx"> · Música para correr</span></span><span>04</span></div></article>
+<article class="pg" data-n="5"><div class="pg-top"><span>Caminar y correr</span><span>Nº 02</span></div><div class="pg-body"><h3 class="sf">Cuántos pasos da quien camina</h3><p>La cadencia también sirve para caminar. Un estudio con adultos de 21 a 40 años (CADENCE-Adults, 2020) situó en unos 100 pasos por minuto el umbral aproximado de la intensidad moderada y en unos 130 el de la vigorosa. Por eso una caminata a paso vivo ronda los 100-120 pasos.</p></div><div class="pg-foot"><span>Experimentando<span class="fx"> · Música para correr</span></span><span>05</span></div></article>
+<article class="pg" data-n="6"><div class="pg-top"><span>Caminar y correr</span><span>Nº 02</span></div><div class="pg-body"><h3 class="sf">La zona 2 se mide por pulso</h3><p>Suele definirse como un esfuerzo entre el 60 y el 70 % de tu frecuencia cardiaca máxima, en el que todavía puedes hablar con frases completas. Según tu forma física, llegarás a ella caminando rápido o trotando suave.</p><p>La cadencia te ayuda a mantener el ritmo; para saber si estás en zona 2, fíjate en el pulso o en si puedes hablar.</p></div><div class="pg-foot"><span>Experimentando<span class="fx"> · Música para correr</span></span><span>06</span></div></article>
+<article class="pg" data-n="7"><div class="pg-top"><span>Caminar y correr</span><span>Las cifras</span></div><div class="pg-body"><dl class="nums"><div><dt>Intensidad moderada</dt><dd class="n sf">100<small>pasos/min</small></dd><dd>Umbral aproximado al caminar.</dd></div><div><dt>Intensidad vigorosa</dt><dd class="n sf">130<small>pasos/min</small></dd><dd>A partir de aquí, casi trote.</dd></div><div><dt>Zona 2</dt><dd class="n sf">60–70<small>% del pulso máx.</small></dd><dd>Si puedes hablar con frases completas, vas bien.</dd></div></dl><a class="ed-btn" href="#crear" style="margin-top:22px">Crear mi playlist <span aria-hidden="true">→</span></a></div><div class="pg-foot"><span>Experimentando<span class="fx"> · Música para correr</span></span><span>07</span></div></article>
+</div>
+<div class="mag-ctrl"><button type="button" id="mag-prev" aria-label="Página anterior">←</button><span id="mag-n" aria-live="polite">1 / 7</span><button type="button" id="mag-next" aria-label="Página siguiente">→</button></div>
+<p class="mag-hint">También puedes deslizar la página o usar las flechas del teclado.</p>
+</div>
+</div>
+</section>
+<script>
+// Revista: cada página se gira sobre su lomo. Las páginas giradas quedan
+// detrás (backface oculto) y la siguiente aparece debajo.
+(()=>{const m=document.getElementById('mag');if(!m)return;const P=[...m.querySelectorAll('.pg')],N=P.length,prev=document.getElementById('mag-prev'),next=document.getElementById('mag-next'),lab=document.getElementById('mag-n');let c=0;
+const show=()=>{P.forEach((p,i)=>{p.classList.toggle('turned',i<c);p.style.zIndex=i<c?N+i:N-i;const on=i===c;p.setAttribute('aria-hidden',on?'false':'true');p.inert=!on});prev.disabled=c===0;next.disabled=c===N-1;lab.textContent=(c+1)+' / '+N};
+const go=d=>{const k=Math.max(0,Math.min(N-1,c+d));if(k!==c){c=k;show()}};
+prev.addEventListener('click',()=>go(-1));next.addEventListener('click',()=>go(1));
+m.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}else if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});
+let x0=null,sw=false;const bk=m.querySelector('.mag-book');bk.addEventListener('pointerdown',e=>{x0=e.clientX});bk.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){sw=true;go(dx<0?1:-1)}});
+bk.addEventListener('click',e=>{if(sw){sw=false;return}if(e.target.closest('a,button'))return;const r=bk.getBoundingClientRect();if(e.clientX-r.left>r.width*.75)go(1);else if(e.clientX-r.left<r.width*.25)go(-1)});
+show()})();
+</script>
+
+<div class="sep" aria-hidden="true"></div>
+<section class="b wrap faq" aria-labelledby="faq-t">
+<span class="k">Preguntas frecuentes</span>
+<h2 id="faq-t" style="margin-bottom:16px">Aquí tus dudas, resueltas</h2>
+<details><summary>¿Qué es la cadencia al correr?</summary><p>Es el número de pasos que das por minuto. Para medirla, cuenta tus pasos durante 30 segundos corriendo a ritmo cómodo y multiplica por dos.</p></details>
+<details><summary>¿Qué relación hay entre los BPM de una canción y la cadencia?</summary><p>Los BPM son los golpes por minuto de la música. Si coinciden con tus pasos por minuto, cada paso cae en un golpe. Una canción lenta también sirve si tiene la mitad de BPM: das dos pasos por golpe.</p></details>
+<details><summary>¿A cuántos pasos por minuto se camina?</summary><p>A paso normal, un adulto da unos 100-120 pasos por minuto. En torno a 100 empieza la intensidad moderada y en torno a 130, la vigorosa. Elige el plan «Caminata» o baja el control de cadencia hasta tus pasos.</p></details>
+<details><summary>¿Qué es la zona 2 y cómo se relaciona con los pasos?</summary><p>Es un esfuerzo suave, entre el 60 y el 70 % de la frecuencia cardiaca máxima, en el que puedes hablar con frases completas. Se mide por pulso, no por pasos: según tu forma física, la alcanzarás caminando rápido o trotando suave.</p></details>
+<details><summary>¿Puedo usar mis propias canciones de Spotify?</summary><div class="fa">Sí. Spotify no deja copiar una lista entera, pero sí exportarla a un archivo con Exportify, una web gratuita: <ol><li>Entra en <a href="https://exportify.net" target="_blank" rel="noopener">exportify.net</a> e inicia sesión con tu cuenta de Spotify.</li><li>Pulsa «Export» en «Liked Songs» (tus me gusta) o en la playlist que quieras. Se descarga un archivo CSV.</li><li>En el generador, en «Música», elige «Mis canciones» y pulsa «Subir archivo».</li></ol>La lista se ordena por tempo al momento.</div></details>
+<details><summary>¿Es seguro usar Exportify, Tune My Music y este generador?</summary><div class="fa">Ninguna de las tres herramientas ve tu contraseña de Spotify: Exportify y Tune My Music usan el inicio de sesión oficial de Spotify, que solo les da los permisos que tú aceptas. Exportify es una herramienta independiente y de código abierto. Solo pide leer tus playlists y tus me gusta, y el archivo se descarga en tu ordenador. Tune My Music es un servicio independiente para pasar listas entre plataformas. Pide permiso para crear la playlist en tu cuenta. Este generador no pide cuenta ni contraseña. El archivo que subes se lee en tu navegador y no se envía a ningún servidor. Tus ajustes y tu lista se guardan solo en tu navegador. Si quieres retirar el acceso a Exportify o a Tune My Music, ve a la sección <a href="https://www.spotify.com/account/apps/" target="_blank" rel="noopener">Apps de tu cuenta de Spotify</a> y pulsa «Eliminar acceso».</div></details>
+<details><summary>¿Por qué no reconoce todas mis canciones?</summary><div class="fa">Para ordenar una canción por tempo hace falta saber sus BPM, y Spotify ya no los ofrece a herramientas nuevas. Por eso solo se reconocen las canciones que están en la base de tempos de esta web, unas 4.000 que entraron en el Billboard Hot 100 entre 1965 y 2021, y las de un archivo que ya traiga la columna de tempo. Las demás se cuentan aparte, y siempre puedes completar la sesión con canciones de la base.</div></details>
+<details><summary>¿Qué es el test de Cooper?</summary><p>Es una prueba de forma física que diseñó el médico Kenneth Cooper en 1968: consiste en correr la mayor distancia posible en 12 minutos, mejor en una pista de atletismo o un circuito llano. Con la distancia se estima tu consumo máximo de oxígeno (VO2 máx.) con la fórmula (metros − 504,9) / 44,73. Por ejemplo, 2.400 metros equivalen a unos 42 ml/kg/min. Repetirlo cada pocas semanas sirve para ver si mejoras. Es un esfuerzo máximo: calienta antes y, si no estás acostumbrada o acostumbrado a correr, consulta antes con un profesional de la salud. En el generador, el plan «Test de Cooper» marca el minuto exacto en que terminan los 12 minutos.</p></details>
+<details><summary>¿Cómo paso la lista a Spotify?</summary><p>Pulsa «Copiar lista para Spotify», pégala en Tune My Music desde el navegador y conecta tu cuenta. Se crea la playlist con todas las canciones.</p></details>
+</section>
+
+<aside class="friki wrap" aria-labelledby="friki-t">
+<div class="friki-in">
+<span class="friki-k">Aviso a navegantes (y a frikis)</span>
+<h2 id="friki-t">El código de esta herramienta es libre</h2>
+<p>Está en GitHub, con licencia GPL-3.0. Si te ha servido, si te has quedado mirando el algoritmo más de la cuenta o si sabes qué es un BPM sin buscarlo, regálale una estrella. No da de comer, pero anima a seguir experimentando.</p>
+<a class="friki-btn" href="https://github.com/bea-experimentando/musica-para-correr" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>Dar una estrella en GitHub</a>
+</div>
+</aside>
+<div class="newsband"><div class="wrap"><section class="news" id="avisos" aria-labelledby="news-t">
+<h2 id="news-t">¿Te aviso de lo próximo?</h2>
+<p>Experimentando es mi newsletter: identidad, pensamiento crítico e IA. También te contaré qué herramientas nuevas voy creando.</p>
+<form id="news">
+<label for="email">Tu email</label>
+<input type="email" id="email" name="email" autocomplete="email" placeholder="tu@email.com" required>
+<button class="btn" type="submit">Suscribirme en Substack</button>
+</form>
+<p class="leg2">Se abrirá Substack para que confirmes. Puedes darte de baja cuando quieras. <a href="/politica-de-privacidad">Política de privacidad</a>.</p>
+</section></div></div>
+</main>
+<footer class="ft">
+<a class="pill" href="/newsletter">Únete a la newsletter<span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span></a>
+<div class="sec"><a href="/prensa">Entrevistas y podcasts</a><a href="/articulos">Artículos</a></div>
+<p class="lg">© 2026 Beatriz Lizana | <a href="/politica-de-privacidad">Aviso legal</a></p>
+</footer>
+<script src="canciones-bpm.js"></script>
+<script src="app.js"></script>
+<script>
+{
+  const $=id=>document.getElementById(id),base=$('ch-base'),mias=$('ch-mias');
+  const modo=m=>{base.setAttribute('aria-pressed',m==='base');mias.setAttribute('aria-pressed',m==='mias');$('z-base').hidden=m!=='base';$('z-mias').hidden=m!=='mias';if(m==='mias')$('mias-d').open=true};
+  base.onclick=()=>{modo('base');if(!$('mias-on').hidden)$('mias-x').click()};
+  mias.onclick=()=>modo('mias');
+  modo($('mias-on').hidden?'base':'mias');
+}
+</script>
+</body>
+</html>

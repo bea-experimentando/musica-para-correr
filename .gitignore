@@ -1,0 +1,5 @@
+# Base real de canciones: no se redistribuye (datos derivados de Spotify)
+canciones-bpm.js
+# Secretos y registros del servidor
+api/config.local.php
+api/*.log
