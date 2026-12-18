@@ -44,7 +44,7 @@ El formato está documentado en [`canciones-bpm.ejemplo.js`](canciones-bpm.ejemp
 | Archivo | Qué es |
 |---|---|
 | `index.html` | La página: textos, estilos propios, el cuaderno de «La ciencia detrás» y la cinta de compartir |
-| `app.js` | El generador: estado, algoritmo, lectura de tu lista, gráfico y buscador |
+| `app.js` | El generador: estado, algoritmo, lectura de tu lista, gráfico, buscador y velocidad aproximada de cinta |
 | `comun.css` | Estilos del generador |
 | `canciones-bpm.ejemplo.js` | Base de ejemplo con canciones inventadas |
 | `api/ia-log.php` | Registro anónimo del «Atajo con IA» (sin IP ni cookies) |

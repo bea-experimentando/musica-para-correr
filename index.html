@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="comun.css">
+<link rel="stylesheet" href="comun.css?v=20261218">
 <style>
 /* OPCIÓN C · Editorial. Una portada que explica el porqué antes del cómo, la
    herramienta en el centro y debajo la ciencia y las preguntas frecuentes,
@@ -190,6 +190,7 @@ section.b{padding-block:clamp(48px,7vw,96px)}
 {"@type": "Question", "name": "¿Es seguro usar Exportify, Tune My Music y este generador?", "acceptedAnswer": {"@type": "Answer", "text": "Ninguna de las tres herramientas ve tu contraseña de Spotify: Exportify y Tune My Music usan el inicio de sesión oficial de Spotify, que solo les da los permisos que tú aceptas. Exportify es una herramienta independiente y de código abierto. Solo pide leer tus playlists y tus me gusta, y el archivo se descarga en tu ordenador. Tune My Music es un servicio independiente para pasar listas entre plataformas. Pide permiso para crear la playlist en tu cuenta. Este generador no pide cuenta ni contraseña. El archivo que subes se lee en tu navegador y no se envía a ningún servidor. Tus ajustes y tu lista se guardan solo en tu navegador. Si quieres retirar el acceso a Exportify o a Tune My Music, ve a la sección de apps de tu cuenta de Spotify (spotify.com/account/apps) y pulsa «Eliminar acceso»."}},
 {"@type": "Question", "name": "¿Por qué no reconoce todas mis canciones?", "acceptedAnswer": {"@type": "Answer", "text": "Para ordenar una canción por tempo hace falta saber sus BPM, y Spotify ya no los ofrece a herramientas nuevas. Por eso solo se reconocen las canciones de la base de tempos de esta web, unas 4.000 que entraron en el Billboard Hot 100 entre 1965 y 2021, y las de un archivo que ya traiga la columna de tempo."}},
 
+{"@type":"Question","name":"¿Qué velocidad pongo en la cinta del gimnasio?","acceptedAnswer":{"@type":"Answer","text":"Al lado de cada canción verás una velocidad aproximada en km/h y en millas por hora. Sale de multiplicar sus pasos por minuto por la longitud de tu paso, que se estima con tu altura: unas 0,48 veces la altura corriendo y 0,41 caminando. Es orientativa, porque cada persona tiene su zancada: si en la cinta notas que no vas al compás, sube o baja la velocidad de 0,1 en 0,1 hasta que tus pasos caigan con la música, o cambia la altura para afinar el cálculo."}},
 {"@type": "Question", "name": "¿Qué es el test de Cooper?", "acceptedAnswer": {"@type": "Answer", "text": "Es una prueba de forma física que diseñó el médico Kenneth Cooper en 1968: consiste en correr la mayor distancia posible en 12 minutos, mejor en una pista de atletismo o un circuito llano. Con la distancia se estima tu consumo máximo de oxígeno (VO2 máx.) con la fórmula (metros − 504,9) / 44,73. Por ejemplo, 2.400 metros equivalen a unos 42 ml/kg/min. Repetirlo cada pocas semanas sirve para ver si mejoras. Es un esfuerzo máximo: calienta antes y, si no estás acostumbrada o acostumbrado a correr, consulta antes con un profesional de la salud. En el generador, el plan «Test de Cooper» marca el minuto exacto en que terminan los 12 minutos."}},
 {"@type":"Question","name":"¿Cómo paso la lista a Spotify?","acceptedAnswer":{"@type":"Answer","text":"Pulsa «Copiar lista para Spotify», pégala en Tune My Music desde el navegador y conecta tu cuenta. Se crea la playlist con todas las canciones."}}]}
 </script>
@@ -266,6 +267,8 @@ section.b{padding-block:clamp(48px,7vw,96px)}
 <input id="cad" type="range" min="95" max="185" step="1" aria-describedby="cad-h">
 <p class="hint" id="cad-h">¿No la sabes? Cuenta tus pasos durante 30 segundos y multiplica por dos. Caminando a buen paso suelen salir entre 100 y 120; corriendo, entre 150 y 170.</p>
 <label class="tog"><input type="checkbox" id="prog"> Subir el ritmo poco a poco</label>
+<label class="alt" for="alt">Tu altura <input id="alt" type="number" min="120" max="215" step="1" inputmode="numeric" aria-describedby="alt-h"> cm</label>
+<p class="hint" id="alt-h">Con ella se calcula la velocidad aproximada de la cinta del gimnasio para cada canción.</p>
 </div>
 <div class="grp"><span class="lbl">Música: elige una opción</span>
 <div class="choice">
@@ -395,6 +398,7 @@ show()})();
 <details><summary>¿Puedo usar mis propias canciones de Spotify?</summary><div class="fa">Sí. Spotify no deja copiar una lista entera, pero sí exportarla a un archivo con Exportify, una web gratuita: <ol><li>Entra en <a href="https://exportify.net" target="_blank" rel="noopener">exportify.net</a> e inicia sesión con tu cuenta de Spotify.</li><li>Pulsa «Export» en «Liked Songs» (tus me gusta) o en la playlist que quieras. Se descarga un archivo CSV.</li><li>En el generador, en «Música», elige «Mis canciones» y pulsa «Subir archivo».</li></ol>La lista se ordena por tempo al momento.</div></details>
 <details><summary>¿Es seguro usar Exportify, Tune My Music y este generador?</summary><div class="fa">Ninguna de las tres herramientas ve tu contraseña de Spotify: Exportify y Tune My Music usan el inicio de sesión oficial de Spotify, que solo les da los permisos que tú aceptas. Exportify es una herramienta independiente y de código abierto. Solo pide leer tus playlists y tus me gusta, y el archivo se descarga en tu ordenador. Tune My Music es un servicio independiente para pasar listas entre plataformas. Pide permiso para crear la playlist en tu cuenta. Este generador no pide cuenta ni contraseña. El archivo que subes se lee en tu navegador y no se envía a ningún servidor. Tus ajustes y tu lista se guardan solo en tu navegador. Si quieres retirar el acceso a Exportify o a Tune My Music, ve a la sección <a href="https://www.spotify.com/account/apps/" target="_blank" rel="noopener">Apps de tu cuenta de Spotify</a> y pulsa «Eliminar acceso».</div></details>
 <details><summary>¿Por qué no reconoce todas mis canciones?</summary><div class="fa">Para ordenar una canción por tempo hace falta saber sus BPM, y Spotify ya no los ofrece a herramientas nuevas. Por eso solo se reconocen las canciones que están en la base de tempos de esta web, unas 4.000 que entraron en el Billboard Hot 100 entre 1965 y 2021, y las de un archivo que ya traiga la columna de tempo. Las demás se cuentan aparte, y siempre puedes completar la sesión con canciones de la base.</div></details>
+<details><summary>¿Qué velocidad pongo en la cinta del gimnasio?</summary><p>Al lado de cada canción verás una velocidad aproximada en km/h y en millas por hora. Sale de multiplicar sus pasos por minuto por la longitud de tu paso, que se estima con tu altura: unas 0,48 veces la altura corriendo y 0,41 caminando. Es orientativa, porque cada persona tiene su zancada: si en la cinta notas que no vas al compás, sube o baja la velocidad de 0,1 en 0,1 hasta que tus pasos caigan con la música, o cambia la altura para afinar el cálculo.</p></details>
 <details><summary>¿Qué es el test de Cooper?</summary><p>Es una prueba de forma física que diseñó el médico Kenneth Cooper en 1968: consiste en correr la mayor distancia posible en 12 minutos, mejor en una pista de atletismo o un circuito llano. Con la distancia se estima tu consumo máximo de oxígeno (VO2 máx.) con la fórmula (metros − 504,9) / 44,73. Por ejemplo, 2.400 metros equivalen a unos 42 ml/kg/min. Repetirlo cada pocas semanas sirve para ver si mejoras. Es un esfuerzo máximo: calienta antes y, si no estás acostumbrada o acostumbrado a correr, consulta antes con un profesional de la salud. En el generador, el plan «Test de Cooper» marca el minuto exacto en que terminan los 12 minutos.</p></details>
 <details><summary>¿Cómo paso la lista a Spotify?</summary><p>Pulsa «Copiar lista para Spotify», pégala en Tune My Music desde el navegador y conecta tu cuenta. Se crea la playlist con todas las canciones.</p></details>
 </section>
@@ -424,7 +428,7 @@ show()})();
 <p class="lg">© 2026 Beatriz Lizana | <a href="/politica-de-privacidad">Aviso legal</a></p>
 </footer>
 <script src="canciones-bpm.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=20261218"></script>
 <script>
 {
   const $=id=>document.getElementById(id),base=$('ch-base'),mias=$('ch-mias');

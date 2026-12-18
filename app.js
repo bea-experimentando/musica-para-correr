@@ -8,8 +8,11 @@ const PRE={caminata:{w:5,r:40,c:5,prog:false,cad:110},cooper:{w:5,r:12,c:5,prog:
 const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mm=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-let S={st:['rock','pop'],era:[],w:5,r:12,c:5,cad:165,prog:true,seed:1};
+let S={st:['rock','pop'],era:[],w:5,r:12,c:5,cad:165,prog:true,seed:1,alt:165};
 try{Object.assign(S,JSON.parse(localStorage.getItem('playlist-carrera')||'{}'))}catch(e){}
+// Velocidad de cinta aproximada: pasos por minuto × longitud del paso, estimada con la altura
+// (unas 0,48 veces la altura corriendo y 0,41 caminando).
+const vel=c=>c*(c<ANDA?.41:.48)*(S.alt||165)/100*.06,v1=x=>x.toFixed(1).replace('.',','),velTxt=c=>`${v1(vel(c))} km/h · ${v1(vel(c)/1.609344)} mph`;
 const save=()=>{try{localStorage.setItem('playlist-carrera',JSON.stringify(S))}catch(e){}};
 
 let DB=[],plan=[],MIAS=null,vistos=new Set(),quitadas=new Set(),ultima=null; // quitadas: canciones que la persona ha quitado a mano
@@ -81,7 +84,7 @@ $('era').innerHTML=ERAS.map((e,i)=>`<button type="button" class="chip" data-e="$
 function sync(){
   document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',S.st.includes(b.dataset.s)));
   document.querySelectorAll('[data-e]').forEach(b=>b.setAttribute('aria-pressed',S.era.includes(+b.dataset.e)));
-  $('w').value=S.w;$('r').value=S.r;$('c').value=S.c;$('cad').value=S.cad;$('cadv').textContent=S.cad;const z=$('cadz');if(z)z.textContent=S.cad<100?'Paseo tranquilo':S.cad<ANDA?'Caminata a paso vivo · intensidad moderada':S.cad<150?'Marcha muy rápida o trote muy suave':'Carrera';$('prog').checked=S.prog;
+  $('w').value=S.w;$('r').value=S.r;$('c').value=S.c;$('cad').value=S.cad;if($('alt'))$('alt').value=S.alt||165;$('cadv').textContent=S.cad;const z=$('cadz');if(z)z.textContent=S.cad<100?'Paseo tranquilo':S.cad<ANDA?'Caminata a paso vivo · intensidad moderada':S.cad<150?'Marcha muy rápida o trote muy suave':'Carrera';$('prog').checked=S.prog;
   document.querySelectorAll('[data-p]').forEach(b=>{const q=PRE[b.dataset.p];b.setAttribute('aria-pressed',q.w===S.w&&q.r===S.r&&q.c===S.c&&(q.cad?S.cad===q.cad:S.cad>=ANDA))});
 }
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -147,7 +150,7 @@ function pinta(P){
   for(const [k,p] of plan.entries()){
     if(p.ph!==ph){if(ph)h+='</ol>';ph=p.ph;h+=`<h3 class="ph">${names[ph]}</h3><ol>`}
     const s=p.s,two=s[4]&&s[3]!==s[2];
-    h+=`<li class="s"><span class="t">${mm(p.at)}</span><span class="n"><b>${esc(s[0])}</b><small>${esc(s[1])}${s[8]?' · '+esc(s[8]):''}${p.own?'':` · <span class="tag">${MIAS?'no está en tu lista':'otro estilo'}</span>`}</small></span><span class="m"><b>${s[3]} ${s[4]?'pasos/min':'pasos/min'}</b>${s[2]} BPM${two?' ×2':''} · ${mm(s[5])}</span>${/^[A-Za-z0-9]{22}$/.test(s[6])?`<a class="sp" href="https://open.spotify.com/track/${esc(s[6])}" target="_blank" rel="noopener" title="Escuchar en Spotify" aria-label="Escuchar «${esc(s[0])}» en Spotify"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></a>`:'<span></span>'}<button type="button" class="qt" data-q="${k}" title="Quitar de la lista" aria-label="Quitar «${esc(s[0])}» de la lista"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></li>`;
+    h+=`<li class="s"><span class="t">${mm(p.at)}</span><span class="n"><b>${esc(s[0])}</b><small>${esc(s[1])}${s[8]?' · '+esc(s[8]):''}${p.own?'':` · <span class="tag">${MIAS?'no está en tu lista':'otro estilo'}</span>`}</small></span><span class="m"><b>${s[3]} ${s[4]?'pasos/min':'pasos/min'}</b>${s[2]} BPM${two?' ×2':''} · ${mm(s[5])}<span class="v">${velTxt(s[3])}</span></span>${/^[A-Za-z0-9]{22}$/.test(s[6])?`<a class="sp" href="https://open.spotify.com/track/${esc(s[6])}" target="_blank" rel="noopener" title="Escuchar en Spotify" aria-label="Escuchar «${esc(s[0])}» en Spotify"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></a>`:'<span></span>'}<button type="button" class="qt" data-q="${k}" title="Quitar de la lista" aria-label="Quitar «${esc(s[0])}» de la lista"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></li>`;
   }
   if(coop()){const f=P.r0+720,j=plan.findIndex(p=>p.ph==='run'&&p.at+p.play>=f);if(j>=0){const mark=`<li class="fin"><span class="t">${mm(f)}</span><span>Fin del test de Cooper: 12 minutos de carrera. Para el reloj, apunta la distancia y pasa a caminar.</span></li>`;let c=0;h=h.replace(/<\/li>/g,m=>c++===j?m+mark:m)}}
   $('list').innerHTML=h+'</ol>';
@@ -189,6 +192,7 @@ document.addEventListener('click',e=>{
 for(const k of ['w','r','c'])$(k).addEventListener('change',e=>{const mn=k==='r'?3:0,mx=k==='r'?120:20;S[k]=Math.min(mx,Math.max(mn,parseInt(e.target.value)||mn));render()});
 $('cad').addEventListener('input',e=>{S.cad=+e.target.value;render()});
 $('prog').addEventListener('change',e=>{S.prog=e.target.checked;render()});
+if($('alt'))$('alt').addEventListener('change',e=>{const v=Math.round(+e.target.value);if(v>=120&&v<=215){S.alt=v;render()}else e.target.value=S.alt||165});
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('list').addEventListener('click',e=>{
   const bq=e.target.closest('button[data-q]');if(!bq||!ultima)return;
